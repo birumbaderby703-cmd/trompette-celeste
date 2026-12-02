@@ -1,0 +1,11 @@
+-- Tests de sécurité manuels (SQL Editor). Remplacez les UUID par ceux de 2 comptes de test.
+-- Chaque bloc simule un utilisateur. Les lignes marquées DOIT ECHOUER doivent produire une erreur.
+-- begin;
+-- select set_config('request.jwt.claim.sub','<UUID_CHORISTE>', true);
+-- set local role authenticated;
+-- update profiles set role='admin' where id='<UUID_CHORISTE>';        -- DOIT ECHOUER
+-- select * from profiles where id <> '<UUID_CHORISTE>';               -- DOIT RENVOYER 0 ligne
+-- insert into transactions(direction,category,amount) values('income','other',1); -- DOIT ECHOUER
+-- select * from audit_logs;                                           -- DOIT RENVOYER 0 ligne
+-- rollback;
+-- Immuabilité (en tant que postgres) : update transactions set amount=1; -- DOIT ECHOUER
