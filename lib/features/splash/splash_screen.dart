@@ -21,7 +21,7 @@ class SplashScreen extends StatelessWidget {
             builder: (_, v, child) => Opacity(opacity: v, child: child),
             child: Column(mainAxisSize: MainAxisSize.min, children: [
               // Placez votre logo dans assets/images/logo.png
-              Image.asset('assets/images/logo.png',
+              Image.asset('assets/images/logo.jpeg',
                   width: 140,
                   height: 140,
                   errorBuilder: (_, __, ___) =>
