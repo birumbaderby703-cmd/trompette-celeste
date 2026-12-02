@@ -1,0 +1,18 @@
+name: Sauvegarde base de données
+on:
+  schedule:
+    - cron: '0 2 * * 0'   # chaque dimanche 02:00 UTC
+  workflow_dispatch:
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Installer pg_dump
+        run: sudo apt-get update && sudo apt-get install -y postgresql-client
+      - name: Sauvegarde
+        run: pg_dump "${{ secrets.SUPABASE_DB_URL }}" --no-owner --no-privileges -Fc -f backup.dump
+      - uses: actions/upload-artifact@v4
+        with:
+          name: backup-${{ github.run_id }}
+          path: backup.dump
+          retention-days: 60
