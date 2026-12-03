@@ -191,7 +191,7 @@ class _MemberDetailState extends State<MemberDetail> {
               const SizedBox(height: 8),
               SizedBox(width: double.infinity, child: FilledButton(onPressed: _save, child: const Text('Enregistrer'))),
             ]),
-                          if (dir)
+                          if (dir || admin))
                 Padding(
                   padding: const EdgeInsets.only(top: 12),
                   child: FilledButton.icon(
