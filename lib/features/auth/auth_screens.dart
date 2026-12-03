@@ -20,7 +20,7 @@ class AuthHeader extends StatelessWidget {
 }
 
 Widget _authPage(List<Widget> children) => Scaffold(
-      body: SafeArea(
+      body: AnimatedBackground( child: SafeArea(
         child: Center(
           child: SingleChildScrollView(
             padding: const EdgeInsets.all(24),
@@ -28,7 +28,7 @@ Widget _authPage(List<Widget> children) => Scaffold(
           ),
         ),
       ),
-    );
+    ));
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
