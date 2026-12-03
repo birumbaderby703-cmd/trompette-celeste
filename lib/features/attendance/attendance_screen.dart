@@ -108,14 +108,48 @@ class _TakeState extends State<_TakeAttendance> {
     }
     if (mounted) setState(() => saving = false);
   }
-
+  Future<void> _createWeeklyRehearsals() async {
+    final now = DateTime.now();
+    DateTime nextWeekday(int weekday) {
+      var d = DateTime(now.year, now.month, now.day, 17, 30);
+      while (d.weekday != weekday || d.isBefore(now)) {
+        d = d.add(const Duration(days: 1));
+      }
+      return d;
+    }
+    final days = [nextWeekday(2), nextWeekday(5), nextWeekday(6)];
+    for (final d in days) {
+      await sb.from('events').insert({
+        'title': 'Répétition',
+        'kind': 'rehearsal',
+        'starts_at': d.toIso8601String(),
+      });
+    }
+    setState(() {
+      events = sb.from('events').select().order('starts_at', ascending: true);
+    });
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text('3 répétitions créées : Mar / Ven / Sam à 17h30')),
+    );
+  }
   @override
   Widget build(BuildContext context) => FutureBuilder<List<Map<String, dynamic>>>(
         future: events,
         builder: (c, s) {
           if (!s.hasData) return s.hasError ? ErrorView(message: errText(s.error!), onRetry: () => setState(() {})) : const Center(child: CircularProgressIndicator());
           final evs = s.data!;
-          if (evs.isEmpty) return emptyText('Créez d\'abord un événement dans le Calendrier.');
+          if (evs.isEmpty) return Column(children: [
+  Padding(
+    padding: const EdgeInsets.all(12),
+    child: ElevatedButton.icon(
+      onPressed: _createWeeklyRehearsals,
+      icon: const Icon(Icons.add),
+      label: const Text('Créer répétitions Mar / Ven / Sam à 17h30'),
+    ),
+  ),
+  emptyText('Créez d\'abord un événement dans le Calendrier.'),
+]);
           return Column(children: [
             Padding(
               padding: const EdgeInsets.all(12),
