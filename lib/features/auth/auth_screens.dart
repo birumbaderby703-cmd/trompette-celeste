@@ -4,6 +4,7 @@ import '../../core/app_session.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/ui.dart';
 import '../legal/privacy_screen.dart';
+import '../../widgets/animated_background.dart';
 
 class AuthHeader extends StatelessWidget {
   const AuthHeader({super.key});
