@@ -149,7 +149,17 @@ class _AnnDetailState extends State<AnnouncementDetail> {
                 Text('${a['body']}'),
                 const Divider(height: 32),
                 Text(a['allow_comments'] == true ? 'Discussion (${cs.length})' : 'Commentaires désactivés', style: const TextStyle(fontWeight: FontWeight.bold)),
-                for (final cm in cs) ListTile(contentPadding: EdgeInsets.zero, title: Text(names[cm['author_id']] ?? 'Membre'), subtitle: Text('${cm['body']}')),
+                for (final cm in cs) ListTile(contentPadding: EdgeInsets.zero, title: Text(names[cm['author_id']] ?? 'Membre'), subtitle: Text('${cm['body']}'),
+                                              trailing: (AppSession.I.isAdmin || AppSession.I.isDirection || cm['author_id'] == AppSession.I.userId)
+  ? IconButton(
+      icon: const Icon(Icons.delete, color: Colors.red, size: 20),
+      onPressed: () async {
+        await sb.from('announcement_comments').delete().eq('id', cm['id']);
+        setState(() {});
+      },
+    )
+  : null,
+),
               ]);
             },
           ),
