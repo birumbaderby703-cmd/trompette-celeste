@@ -56,7 +56,7 @@ class _AnnState extends State<AnnouncementsScreen> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-        floatingActionButton: AppSession.I.isDirection ? FloatingActionButton.extended(onPressed: _create, icon: const Icon(Icons.campaign), label: const Text('Publier')) : null,
+        floatingActionButton: AppSession.I.isDirection || AppSession.I.isAdmin ? FloatingActionButton.extended(onPressed: _create, icon: const Icon(Icons.campaign), label: const Text('Publier')) : null,
         body: FutureView<List<Map<String, dynamic>>>(
           key: ValueKey(v),
           load: () async => rowsOf(await sb.from('announcements').select().order('created_at', ascending: false).limit(100)),
