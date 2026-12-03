@@ -125,9 +125,7 @@ class _TakeState extends State<_TakeAttendance> {
         'starts_at': d.toIso8601String(),
       });
     }
-    setState(() {
-      events = sb.from('events').select().order('starts_at', ascending: true);
-    });
+    
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
       const SnackBar(content: Text('3 répétitions créées : Mar / Ven / Sam à 17h30')),
