@@ -133,7 +133,7 @@ class _AnnDetailState extends State<AnnouncementDetail> {
   Widget build(BuildContext context) {
     final a = widget.a;
     return Scaffold(
-      appBar: AppBar(title: const Text('Annonce'), actions: [if (AppSession.I.isDirection) IconButton(onPressed: _delete, icon: const Icon(Icons.delete_outline))]),
+      appBar: AppBar(title: const Text('Annonce'), actions: [if (AppSession.I.isDirection || AppSession.I.isAdmin) IconButton(onPressed: _delete, icon: const Icon(Icons.delete_outline))]),
       body: Column(children: [
         Expanded(
           child: FutureView<Map<String, dynamic>>(
