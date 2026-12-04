@@ -192,7 +192,7 @@ class _MemberDetailState extends State<MemberDetail> {
               SizedBox(width: double.infinity, child: FilledButton(onPressed: _save, child: const Text('Enregistrer'))),
             ]),
             ),
-                          if (dir || admin)
+                          if (dir || AppSession.I.isAdmin)
                 Padding(
                   padding: const EdgeInsets.only(top: 12),
                   child: FilledButton.icon(
@@ -233,7 +233,6 @@ class _MemberDetailState extends State<MemberDetail> {
                     style: FilledButton.styleFrom(backgroundColor: Colors.red, minimumSize: const Size.fromHeight(52)),
                   ),
                 ),
-          ),
       ]),
     );
   }
