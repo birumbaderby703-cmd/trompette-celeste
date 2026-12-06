@@ -7,9 +7,12 @@ import 'core/ui.dart';
 import 'features/auth/auth_screens.dart';
 import 'features/home/home_shell.dart';
 import 'features/splash/splash_screen.dart';
+import 'package:onesignal_flutter/onesignal_flutter.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+    OneSignal.initialize("d6d2017a-516b-40ba-bc74-7e0d631ffa40");
+  OneSignal.Notifications.requestPermission(true);
   if (Env.isConfigured) {
     await Supabase.initialize(url: Env.supabaseUrl, anonKey: Env.supabaseAnonKey);
     AppSession.I.init();
