@@ -13,7 +13,7 @@ class FinanceScreen extends StatelessWidget {
     final t = AppSession.I.isTreasurer;
     return TabsPage({
       'Ma situation': const _MyFinance(),
-      if (t) 'Transactions': const _TxList(),
+       'Transactions': const _TxList(),
       if (t) 'Dettes': const _DuesAdmin(),
       if (t) 'Rapports': const _Reports(),
     });
@@ -148,7 +148,7 @@ class _TxListState extends State<_TxList> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-        floatingActionButton: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.end, children: [
+        floatingActionButton: !AppSession.I.isTreasurer ? null : Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.end, children: [
           FloatingActionButton.extended(
               heroTag: 'exp', onPressed: () => _open(const _TxDialog(expense: true)), icon: const Icon(Icons.remove), label: const Text('Dépense')),
           const SizedBox(height: 8),
