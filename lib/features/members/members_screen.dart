@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:url_launcher/url_launcher.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../core/app_session.dart';
 import '../../core/labels.dart';
@@ -28,6 +29,14 @@ class MemberCard extends StatelessWidget {
             const SizedBox(height: 6),
             Text('ID : ${p['member_code']}', style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w600)),
           ])),
+          if ((p['phone'] ?? '').toString().isNotEmpty)
+  IconButton(
+    onPressed: () async {
+      final uri = Uri.parse('tel:${p['phone']}');
+      if (await canLaunchUrl(uri)) await launchUrl(uri);
+    },
+    icon: const Icon(Icons.call, color: Colors.green, size: 28),
+  ),
         ]),
       );
 }
