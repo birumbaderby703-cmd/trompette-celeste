@@ -32,6 +32,10 @@ class AppSession extends ChangeNotifier {
   bool get isDirection => role == 'admin' || role == 'direction';
   bool get isStaff => isDirection || role == 'dept_head';
   bool get isTreasurer => isAdmin || profile?['is_treasurer'] == true;
+  bool get isCommunication =>
+    profile?['department_id'] == '005a2d8b-316d-4170-9de7-4552d4824345';
+
+bool get canEditFinance => isAdmin || isCommunication;
 
   void init() {
     sb.auth.onAuthStateChange.listen((d) {
