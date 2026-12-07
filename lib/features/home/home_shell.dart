@@ -35,7 +35,7 @@ class _HomeShellState extends State<HomeShell> {
     final s = AppSession.I;
     return [
       _Item('Accueil', Icons.dashboard_outlined, () => const DashboardScreen()),
-      if (s.isStaff) _Item('Membres', Icons.groups_outlined, () => const MembersScreen()),
+      _Item('Membres', Icons.groups_outlined, () => const MembersScreen()),
       _Item('Présences', Icons.fact_check_outlined, () => const AttendanceScreen()),
       _Item('Finances', Icons.account_balance_wallet_outlined, () => const FinanceScreen()),
       _Item('Chants', Icons.library_music_outlined, () => const MusicScreen()),
