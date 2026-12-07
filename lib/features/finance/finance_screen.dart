@@ -10,7 +10,7 @@ class FinanceScreen extends StatelessWidget {
   const FinanceScreen({super.key});
   @override
   Widget build(BuildContext context) {
-    final t = AppSession.I.isTreasurer;
+    final t = AppSession.I.canEditFinance ;
     return TabsPage({
       'Ma situation': const _MyFinance(),
        'Transactions': const _TxList(),
