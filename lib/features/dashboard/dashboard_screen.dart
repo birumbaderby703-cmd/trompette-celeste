@@ -41,7 +41,7 @@ class DashboardScreen extends StatelessWidget {
         .order('starts_at')
         .limit(5));
     Map<String, dynamic>? stats;
-    if (s.isDirection) {
+    if (true) {
       final r = await sb.rpc('dashboard_stats');
       if (r != null) stats = Map<String, dynamic>.from(r as Map);
     }
