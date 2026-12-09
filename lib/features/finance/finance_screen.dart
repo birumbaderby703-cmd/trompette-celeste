@@ -14,8 +14,8 @@ class FinanceScreen extends StatelessWidget {
     return TabsPage({
       'Ma situation': const _MyFinance(),
        'Transactions': const _TxList(),
-      if (t) 'Dettes': const _DuesAdmin(),
-      if (t) 'Rapports': const _Reports(),
+       'Dettes': const _DuesAdmin(),
+       'Rapports': const _Reports(),
     });
   }
 }
