@@ -45,7 +45,9 @@ class DashboardScreen extends StatelessWidget {
       final r = await sb.rpc('dashboard_stats');
       if (r != null) stats = Map<String, dynamic>.from(r as Map);
     }
-    return {'att': att, 'dues': dues, 'txs': txs, 'events': events, 'stats': stats};
+    final allPaid = rowsOf(await sb.from('transactions').select('member_id,amount,currency_code,created_at').order('created_at', ascending: false).limit(50));
+final profs = rowsOf(await sb.from('profiles').select('id,full_name'));
+    return {'att': att, 'dues': dues, 'txs': txs, 'events': events, 'stats': stats, 'allPaid': allPaid, 'profs': profs};
   }
 
   @override
@@ -81,6 +83,25 @@ class DashboardScreen extends StatelessWidget {
               ]),
             ),
             if (stats != null) ..._adminStats(context, stats),
+            sectionTitle(context, 'Ceux qui ont déjà payé'),
+if ((d['allPaid'] as List? ?? []).isEmpty)
+  emptyText('Aucun paiement pour le moment.')
+else
+  ...(d['allPaid'] as List).map((t) {
+    final m = t as Map;
+    final profs = d['profs'] as List? ?? [];
+    String name = 'Membre';
+    for (final p in profs) {
+      if ((p as Map)['id'].toString() == m['member_id'].toString()) name = (p['full_name'] ?? 'Membre').toString();
+    }
+    final date = (m['created_at'] ?? '').toString().length >= 10 ? (m['created_at'] as String).substring(0, 10) : '';
+    return ListTile(
+      leading: const Icon(Icons.check_circle, color: Colors.green),
+      title: Text(name),
+      subtitle: Text(date),
+      trailing: Text('${m['amount']} ${m['currency_code'] ?? ''}'),
+    );
+  }),
             sectionTitle(context, 'Prochains événements'),
             if (events.isEmpty) emptyText('Aucun événement à venir.'),
             for (final e in events)
