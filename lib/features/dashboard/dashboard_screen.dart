@@ -46,7 +46,7 @@ class DashboardScreen extends StatelessWidget {
       if (r != null) stats = Map<String, dynamic>.from(r as Map);
     }
     final allPaid = rowsOf(await sb.from('transactions').select('member_id,amount,currency_code,created_at').order('created_at', ascending: false).limit(50));
-final profs = rowsOf(await sb.from('profiles').select('id,full_name'));
+final profs = rowsOf(await sb.from('profiles').select('id,first_name, last_name')
     return {'att': att, 'dues': dues, 'txs': txs, 'events': events, 'stats': stats, 'allPaid': allPaid, 'profs': profs};
   }
 
@@ -92,7 +92,7 @@ else
     final profs = d['profs'] as List? ?? [];
     String name = 'Membre';
     for (final p in profs) {
-      if ((p as Map)['id'].toString() == m['member_id'].toString()) name = (p['full_name'] ?? 'Membre').toString();
+      if ((p as Map)['id'].toString() == m['member_id'].toString()) name = ((p['first_name'] ?? '') + ' ' + (p['last_name'] ?? '')).toString().trim()
     }
     final date = (m['created_at'] ?? '').toString().length >= 10 ? (m['created_at'] as String).substring(0, 10) : '';
     return ListTile(
