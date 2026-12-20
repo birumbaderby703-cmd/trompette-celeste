@@ -231,9 +231,9 @@ class _TxDialogState extends State<_TxDialog> {
     setState(() => saving = true);
     try {
       await sb.from('transactions').insert({
-        'direction': widget.expense ? 'expense' : 'income',
-        'category': category,
-        'member_id': widget.expense ? null : member,
+        'direction': (due != null && due!.isNotEmpty) ? 'income' : (widget.expense ? 'expense' : 'income'),
+        'category': (due != null && due!.isNotEmpty) ? 'monthly_due' : category,
+        'member_id': (due != null && due!.isNotEmpty) ? member : (widget.expense ? null : member),
         'due_id': (due == null || due!.isEmpty) ? null : due,
         'amount': a,
         'currency_code': cur,
