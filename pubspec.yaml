@@ -34,7 +34,4 @@ flutter:
 dependency_overrides:
   archive: ^4.0.10
 
-  flutter_launcher_icons:
-  android: true
-  ios: true
-  image_path: "assets/images/logo.jpeg"
+  
